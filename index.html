@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Espelho Quântico</title>
+  <link rel="stylesheet" href="index.css" />
+  <style>body,html{height:100%;margin:0;padding:0;}</style>
+</head>
+<body>
+  <h1>Espelho Quântico</h1>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="controls">
+    <button id="toggleSpin">Pausar</button>
+  </div>
+
+  <div class="mirror" id="mirror" aria-label="Espelho 3D interativo">
+    <div class="mirror__frame">
+      <div class="mirror__glass"></div>
+    </div>
+  </div>
+
+  <div id="threeContainer" style="width:800px;height:600px;margin:20px auto;"></div>
+
+  <!-- HUD: pontuação e fase -->
+  <div id="hud" class="hud">
+    <div id="score">Pontuação: 0</div>
+    <div id="phase">Fase: 1</div>
+  </div>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true">
+    <div class="menu__box">
+      <h2>Espelho Quântico</h2>
+      <p>Direcione o feixe usando o espelho até o alvo.</p>
+      <div class="menu__actions">
+        <button id="btnStart">Começar</button>
+        <button id="btnRestart">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="bg.js"></script>
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <script src="mirror.js"></script>
+  <script src="light-game.js"></script>
+  <script src="cube-control.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
